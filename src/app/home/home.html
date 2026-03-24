@@ -1,0 +1,96 @@
+<header class="navbar">
+  <div class="container">
+    <div class="brand">PRIVOGYM</div>
+    <nav class="links">
+      <a href="#hero">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#testimonials">Testimonials</a>
+      <ng-container *ngIf="!isLoggedIn; else loggedInLinks">
+        <a class="btn ghost" routerLink="/login">Login</a>
+        <a class="btn solid" routerLink="/signup">Sign Up</a>
+      </ng-container>
+      <ng-template #loggedInLinks>
+        <span class="badge" *ngIf="subscribed">Plan: {{ plan | uppercase }}</span>
+        <a *ngIf="!subscribed" class="btn solid" routerLink="/subscription">Subscribe</a>
+        <a class="btn ghost" (click)="logout()">Logout</a>
+      </ng-template>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <h1>Get Stronger with PRIVOGYM</h1>
+      <p>Modern training programs, expert coaches, and a community that keeps you accountable.</p>
+      <div class="cta">
+        <a class="btn solid" routerLink="/signup">Get Started</a>
+        <a class="btn ghost" routerLink="/subscription">Subscribe</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="section programs">
+    <h2>Programs</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Strength</h3>
+        <p>Build muscle with progressive overload plans crafted by experts.</p>
+      </article>
+      <article class="card">
+        <h3>Conditioning</h3>
+        <p>Boost endurance with HIIT and circuit workouts tailored to you.</p>
+      </article>
+      <article class="card">
+        <h3>Mobility</h3>
+        <p>Improve flexibility and reduce injuries with guided mobility flows.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="facilities" class="section facilities">
+    <h2>Facilities</h2>
+    <div class="grid">
+      <div class="tile">24/7 Access</div>
+      <div class="tile">Free Weights</div>
+      <div class="tile">Cardio Zone</div>
+      <div class="tile">Functional Area</div>
+      <div class="tile">Locker Rooms</div>
+      <div class="tile">Sauna & Recovery</div>
+    </div>
+  </section>
+
+  
+
+  <section id="testimonials" class="section testimonials">
+    <h2>Testimonials</h2>
+    <div class="quotes">
+      <blockquote>
+        “I added 50kg to my squat in 6 months. The programs just work.”
+        <footer>— Alex</footer>
+      </blockquote>
+      <blockquote>
+        “Coaches keep me accountable and injury-free. Best decision I made.”
+        <footer>— Priya</footer>
+      </blockquote>
+      <blockquote>
+        “Facilities are always clean and the vibe is motivating.”
+        <footer>— Tunde</footer>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="brand">PRIVOGYM</div>
+    <div class="links">
+      <a href="#programs">Programs</a>
+      <a href="#facilities">Facilities</a>
+      <a routerLink="/subscription">Subscribe</a>
+      <a href="#testimonials">Testimonials</a>
+    </div>
+    <!-- <div class="copy">© {{ new Date().getFullYear() }} PRIVOGYM. All rights reserved.</div> -->
+  </div>
+</footer>

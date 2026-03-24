@@ -1,0 +1,40 @@
+<div class="subscription">
+  <h2>Choose Your Plan</h2>
+  <p>Select the plan that fits your goals and confirm your subscription.</p>
+
+  <div class="plans">
+    <label class="plan" [class.featured]="selectedPlan==='basic'">
+      <input type="radio" name="plan" value="basic" (change)="selectedPlan='basic'" [checked]="selectedPlan==='basic'"/>
+      <h3>Basic</h3>
+      <p class="price">$19/mo</p>
+      <ul>
+        <li>Gym Access</li>
+        <li>1 Program</li>
+        <li>Community</li>
+      </ul>
+    </label>
+    <label class="plan featured" [class.featured]="selectedPlan==='pro'">
+      <input type="radio" name="plan" value="pro" (change)="selectedPlan='pro'" [checked]="selectedPlan==='pro'"/>
+      <h3>Pro</h3>
+      <p class="price">$39/mo</p>
+      <ul>
+        <li>All Programs</li>
+        <li>Coach Check-ins</li>
+        <li>Priority Support</li>
+      </ul>
+    </label>
+    <label class="plan" [class.featured]="selectedPlan==='elite'">
+      <input type="radio" name="plan" value="elite" (change)="selectedPlan='elite'" [checked]="selectedPlan==='elite'"/>
+      <h3>Elite</h3>
+      <p class="price">$69/mo</p>
+      <ul>
+        <li>1:1 Coaching</li>
+        <li>Nutrition Plan</li>
+        <li>Recovery Sessions</li>
+      </ul>
+    </label>
+  </div>
+
+  <button (click)="subscribe()">Subscribe Now</button>
+  <p style="margin-top:1rem"><a routerLink="/">Back to Home</a></p>
+</div>

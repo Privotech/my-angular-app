@@ -1,0 +1,23 @@
+<div class="auth-container">
+  <h2>Login</h2>
+  <form (ngSubmit)="submit()" #loginForm="ngForm" novalidate>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required
+           pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+           [(ngModel)]="email" #emailCtrl="ngModel" />
+    <small *ngIf="emailCtrl.invalid && emailCtrl.touched" style="color:#b00020">
+      Enter a valid email address.
+    </small>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required minlength="8"
+           [(ngModel)]="password" #passCtrl="ngModel" />
+    <small *ngIf="passCtrl.invalid && passCtrl.touched" style="color:#b00020">
+      Password must be at least 8 characters.
+    </small>
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+  <p *ngIf="message" style="color:#b00020">{{ message }}</p>
+  <p>Don't have an account? <a routerLink="/signup">Sign up</a></p>
+</div>

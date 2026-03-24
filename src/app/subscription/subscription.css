@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.subscription {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 1px solid var(--gray-400, #e5e7eb);
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.subscription h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.75rem;
+  color: var(--gray-900, #111827);
+}
+
+.subscription p {
+  margin: 0.5rem 0 1.25rem 0;
+  color: var(--gray-700, #374151);
+}
+
+/* Pricing-like plans moved from Home */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+.plan {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: left;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+}
+
+.plan input[type="radio"] {
+  margin-right: 0.5rem;
+}
+
+.plan .price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0.25rem 0 0.75rem 0;
+}
+
+.plan.featured {
+  border-color: #7c3aed;
+  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.2);
+}
+
+button {
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  background: var(
+    --red-to-pink-to-purple-horizontal-gradient,
+    linear-gradient(90deg, #f0060b 0%, #cc26d5 52%, #7702ff 100%)
+  );
+  box-shadow: 0 8px 16px rgba(119, 2, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+a {
+  color: var(--electric-violet, #7c3aed);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
