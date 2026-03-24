@@ -14,6 +14,7 @@ export class Home {
   userName = '';
   subscribed = false;
   plan: 'basic' | 'pro' | 'elite' | '' = '';
+  navOpen = false;
 
   constructor(private router: Router) {
     this.refreshUserFromStorage();

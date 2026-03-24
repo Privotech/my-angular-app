@@ -2,29 +2,37 @@
   display: block;
 }
 
+.subscription-page {
+  min-height: 90vh;
+  padding: 2rem 1rem;
+  background: radial-gradient(circle at top, #e0f2fe 0%, #f8fafc 45%, #eef2ff 100%);
+}
+
 .subscription {
-  max-width: 720px;
+  max-width: 1050px;
   margin: 2rem auto;
   padding: 1.75rem;
   background: #ffffff;
-  border: 1px solid var(--gray-400, #e5e7eb);
-  border-radius: 14px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+.top {
   text-align: center;
 }
 
 .subscription h2 {
   margin: 0 0 0.75rem 0;
   font-size: 1.75rem;
-  color: var(--gray-900, #111827);
+  color: #0f172a;
 }
 
 .subscription p {
   margin: 0.5rem 0 1.25rem 0;
-  color: var(--gray-700, #374151);
+  color: #334155;
 }
 
-/* Pricing-like plans moved from Home */
 .plans {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -50,11 +58,41 @@
   font-size: 1.25rem;
   font-weight: 800;
   margin: 0.25rem 0 0.75rem 0;
+  color: #10b981;
 }
 
 .plan.featured {
-  border-color: #7c3aed;
-  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.2);
+  border-color: #10b981;
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.2);
+}
+
+.benefits {
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.benefits article {
+  background: #f8fafc;
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.benefits h4 {
+  margin: 0 0 0.35rem 0;
+  color: #0f172a;
+}
+
+.benefits p {
+  margin: 0;
+  color: #475569;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 1.4rem;
 }
 
 button {
@@ -63,10 +101,7 @@ button {
   border-radius: 10px;
   color: #fff;
   font-weight: 600;
-  background: var(
-    --red-to-pink-to-purple-horizontal-gradient,
-    linear-gradient(90deg, #f0060b 0%, #cc26d5 52%, #7702ff 100%)
-  );
+  background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #3b82f6 100%);
   box-shadow: 0 8px 16px rgba(119, 2, 255, 0.25);
   cursor: pointer;
   transition: transform 0.12s ease, filter 0.2s ease;

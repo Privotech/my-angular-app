@@ -1,19 +1,21 @@
 <header class="navbar">
   <div class="container">
     <div class="brand">PRIVOGYM</div>
-    <nav class="links">
-      <a href="#hero">Home</a>
-      <a href="#programs">Programs</a>
-      <a href="#facilities">Facilities</a>
-      <a href="#testimonials">Testimonials</a>
+    <button class="nav-toggle" type="button" (click)="navOpen=!navOpen" [attr.aria-expanded]="navOpen" aria-controls="primary-navigation">Menu</button>
+    <nav id="primary-navigation" class="links" [class.open]="navOpen">
+      <a href="#hero" (click)="navOpen=false">Home</a>
+      <a href="#about" (click)="navOpen=false">About Us</a>
+      <a href="#programs" (click)="navOpen=false">Programs</a>
+      <a href="#facilities" (click)="navOpen=false">Facilities</a>
+      <a href="#testimonials" (click)="navOpen=false">Testimonials</a>
       <ng-container *ngIf="!isLoggedIn; else loggedInLinks">
-        <a class="btn ghost" routerLink="/login">Login</a>
-        <a class="btn solid" routerLink="/signup">Sign Up</a>
+        <a class="btn ghost" routerLink="/login" (click)="navOpen=false">Login</a>
+        <a class="btn solid" routerLink="/signup" (click)="navOpen=false">Sign Up</a>
       </ng-container>
       <ng-template #loggedInLinks>
         <span class="badge" *ngIf="subscribed">Plan: {{ plan | uppercase }}</span>
-        <a *ngIf="!subscribed" class="btn solid" routerLink="/subscription">Subscribe</a>
-        <a class="btn ghost" (click)="logout()">Logout</a>
+        <a *ngIf="!subscribed" class="btn solid" routerLink="/subscription" (click)="navOpen=false">Subscribe</a>
+        <a class="btn ghost" (click)="logout(); navOpen=false">Logout</a>
       </ng-template>
     </nav>
   </div>
@@ -22,12 +24,103 @@
 <main>
   <section id="hero" class="hero">
     <div class="hero-inner">
-      <h1>Get Stronger with PRIVOGYM</h1>
-      <p>Modern training programs, expert coaches, and a community that keeps you accountable.</p>
+      <span class="eyebrow">A Gym That Feels Like Home</span>
+      <h1>Get Stronger, One Workout at a Time</h1>
+      <p>Real coaches, practical programs, and a supportive community that helps you stay consistent.</p>
       <div class="cta">
         <a class="btn solid" routerLink="/signup">Get Started</a>
         <a class="btn ghost" routerLink="/subscription">Subscribe</a>
       </div>
+      <div class="hero-kpis">
+        <div>
+          <strong>4.9/5</strong>
+          <span>Average Rating</span>
+        </div>
+        <div>
+          <strong>24/7</strong>
+          <span>Open Daily</span>
+        </div>
+        <div>
+          <strong>12+</strong>
+          <span>Expert Coaches</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stats">
+    <div class="stats-wrap">
+      <article class="stat">
+        <h3>8k+</h3>
+        <p>Members showing up and training every week.</p>
+      </article>
+      <article class="stat">
+        <h3>45</h3>
+        <p>Weekly classes for every fitness level.</p>
+      </article>
+      <article class="stat">
+        <h3>96%</h3>
+        <p>Members choose to keep going with us.</p>
+      </article>
+      <article class="stat">
+        <h3>18</h3>
+        <p>Programs built around real goals and schedules.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <h2>About Us</h2>
+    <div class="about-grid">
+      <article class="about-card story">
+        <h3>Our Story</h3>
+        <p>
+          PRIVOGYM started with one simple goal: make fitness feel welcoming, not intimidating.
+          We noticed many people quit because they felt lost, judged, or stuck with plans that did not fit real life.
+          So we built a space where beginners and experienced lifters can train side by side, learn at their pace, and enjoy the process.
+        </p>
+        <p>
+          Today, we are a growing community of members, coaches, and support staff who believe
+          consistency beats perfection. Whether your goal is to feel healthier, lose weight, build strength,
+          or compete, we help you get there with practical guidance and real accountability.
+        </p>
+      </article>
+
+      <article class="about-card mission">
+        <h3>Our Mission</h3>
+        <p>
+          We help people build a stronger body, a confident mindset, and long-term healthy habits.
+          Everything we do is designed to be clear, sustainable, and tailored to your schedule.
+        </p>
+        <ul>
+          <li><strong>Friendly coaching:</strong> Clear guidance without pressure.</li>
+          <li><strong>Smart programming:</strong> Plans that adapt as you improve.</li>
+          <li><strong>Supportive community:</strong> People who celebrate every win with you.</li>
+          <li><strong>Results that last:</strong> Focus on habits, not quick fixes.</li>
+        </ul>
+      </article>
+
+      <article class="about-card values">
+        <h3>What Makes Us Different</h3>
+        <div class="value-list">
+          <div>
+            <h4>Personal Approach</h4>
+            <p>We treat you as a person first, not just a membership number.</p>
+          </div>
+          <div>
+            <h4>Safe Progress</h4>
+            <p>Technique and recovery are part of every training journey.</p>
+          </div>
+          <div>
+            <h4>Real Flexibility</h4>
+            <p>Morning, evening, and weekend options to fit your lifestyle.</p>
+          </div>
+          <div>
+            <h4>Community Energy</h4>
+            <p>A motivating environment where everyone is welcome.</p>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -36,16 +129,28 @@
     <div class="cards">
       <article class="card">
         <h3>Strength</h3>
-        <p>Build muscle with progressive overload plans crafted by experts.</p>
+        <p>Build muscle safely with clear progress you can actually track.</p>
       </article>
       <article class="card">
         <h3>Conditioning</h3>
-        <p>Boost endurance with HIIT and circuit workouts tailored to you.</p>
+        <p>Improve stamina with sessions that challenge you without burning you out.</p>
       </article>
       <article class="card">
         <h3>Mobility</h3>
-        <p>Improve flexibility and reduce injuries with guided mobility flows.</p>
+        <p>Move better, recover faster, and reduce training aches.</p>
       </article>
+      <article class="card">
+        <h3>Fat Loss</h3>
+        <p>Lose fat with smart training and routines you can stick to.</p>
+      </article>
+      <!-- <article class="card">
+        <h3>Powerlifting</h3>
+        <p>Structured squat, bench, and deadlift plans for steady strength gains.</p>
+      </article>
+      <article class="card">
+        <h3>Functional Fitness</h3>
+        <p>Train for everyday strength with balanced, full-body workouts.</p>
+      </article> -->
     </div>
   </section>
 
@@ -58,26 +163,101 @@
       <div class="tile">Functional Area</div>
       <div class="tile">Locker Rooms</div>
       <div class="tile">Sauna & Recovery</div>
+      <div class="tile">Olympic Platforms</div>
+      <div class="tile">Group Studio</div>
+      <div class="tile">Spin Studio</div>
+      <div class="tile">Boxing Area</div>
+      <div class="tile">TRX & Bands</div>
+      <div class="tile">Nutrition Bar</div>
+      <!-- <div class="tile">Personal Training</div>
+      <div class="tile">Free Parking</div> -->
     </div>
   </section>
 
-  
+  <section class="section schedule">
+    <h2>Weekly Class Schedule</h2>
+    <div class="schedule-grid">
+      <article class="slot">
+        <h3>Monday</h3>
+        <p>6:00 AM - HIIT Blast</p>
+        <p>6:00 PM - Strength Basics</p>
+      </article>
+      <article class="slot">
+        <h3>Wednesday</h3>
+        <p>7:00 AM - Mobility & Stretch</p>
+        <p>7:00 PM - Boxing Conditioning</p>
+      </article>
+      <article class="slot">
+        <h3>Friday</h3>
+        <p>6:30 AM - Functional Circuit</p>
+        <p>6:30 PM - Powerlifting Lab</p>
+      </article>
+    </div>
+  </section>
 
   <section id="testimonials" class="section testimonials">
     <h2>Testimonials</h2>
     <div class="quotes">
       <blockquote>
-        “I added 50kg to my squat in 6 months. The programs just work.”
+        "I added 50kg to my squat in 6 months. The plan was simple and it worked."
         <footer>— Alex</footer>
       </blockquote>
       <blockquote>
-        “Coaches keep me accountable and injury-free. Best decision I made.”
+        "The coaches kept me consistent and pain-free. Joining was the best decision."
         <footer>— Priya</footer>
       </blockquote>
       <blockquote>
-        “Facilities are always clean and the vibe is motivating.”
+        "The gym is always clean, and the energy keeps me motivated."
         <footer>— Tunde</footer>
       </blockquote>
+      <blockquote>
+        "I dropped 10kg and still got stronger. The community is incredible."
+        <footer>— Aisha</footer>
+      </blockquote>
+      <blockquote>
+        "I never get bored here. Every month I feel stronger and fitter."
+        <footer>— Mateo</footer>
+      </blockquote>
+      <blockquote>
+        "The trainers genuinely care and check in often. Five stars."
+        <footer>— Zinhle</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section coaches">
+    <h2>Meet Our Coaches</h2>
+    <div class="coach-grid">
+      <article class="coach">
+        <h3>Coach Elena</h3>
+        <p>Strength and muscle-building coach with 9 years of hands-on experience.</p>
+      </article>
+      <article class="coach">
+        <h3>Coach Malik</h3>
+        <p>Conditioning specialist helping members lose fat and move like athletes.</p>
+      </article>
+      <article class="coach">
+        <h3>Coach Ada</h3>
+        <p>Mobility coach focused on recovery so you can train hard without setbacks.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>I'm a beginner. Can I still join?</summary>
+        <p>Absolutely. Every plan includes beginner-friendly guidance and clear progress steps.</p>
+      </details>
+      <details>
+        <summary>Do I need to sign a long contract?</summary>
+        <p>No. Plans are monthly, and you can switch whenever your needs change.</p>
+      </details>
+      <details>
+        <summary>Do you offer personal coaching?</summary>
+        <p>Yes. It's included in Elite, and available as an add-on for other plans.</p>
+      </details>
     </div>
   </section>
 </main>
@@ -86,6 +266,7 @@
   <div class="container">
     <div class="brand">PRIVOGYM</div>
     <div class="links">
+      <a href="#about">About Us</a>
       <a href="#programs">Programs</a>
       <a href="#facilities">Facilities</a>
       <a routerLink="/subscription">Subscribe</a>

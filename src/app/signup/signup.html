@@ -1,37 +1,58 @@
-<div class="auth-container">
-  <h2>Sign Up</h2>
-  <form (ngSubmit)="register()" #signupForm="ngForm" novalidate>
-    <label for="name">Full Name</label>
-    <input id="name" name="name" type="text" required minlength="2" [(ngModel)]="name" #nameCtrl="ngModel" />
-    <small *ngIf="nameCtrl.invalid && nameCtrl.touched" style="color:#b00020">
-      Name is required and must be at least 2 characters.
-    </small>
+<section class="auth-page">
+  <div class="auth-container">
+    <div class="auth-form-panel">
+      <h2>Create Your Account</h2>
+      <p class="muted">Join PRIVOGYM and start building a routine you can actually maintain.</p>
+      <form (ngSubmit)="register()" #signupForm="ngForm" novalidate>
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" required minlength="2" [(ngModel)]="name" #nameCtrl="ngModel" />
+        <small *ngIf="nameCtrl.invalid && nameCtrl.touched" class="error-text">
+          Name is required and must be at least 2 characters.
+        </small>
 
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" required
-           pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
-           [(ngModel)]="email" #emailCtrl="ngModel" />
-    <small *ngIf="emailCtrl.invalid && emailCtrl.touched" style="color:#b00020">
-      Enter a valid email address.
-    </small>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required
+              pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+              [(ngModel)]="email" #emailCtrl="ngModel" />
+        <small *ngIf="emailCtrl.invalid && emailCtrl.touched" class="error-text">
+          Enter a valid email address.
+        </small>
 
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" required minlength="8"
-           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
-           [(ngModel)]="password" #passCtrl="ngModel" />
-    <small *ngIf="passCtrl.invalid && passCtrl.touched" style="color:#b00020">
-      Password must be 8+ chars with upper, lower and a number.
-    </small>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="8"
+              pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+              [(ngModel)]="password" #passCtrl="ngModel" />
+        <small *ngIf="passCtrl.invalid && passCtrl.touched" class="error-text">
+          Password must be 8+ chars with upper, lower and a number.
+        </small>
 
-    <label for="confirm">Confirm Password</label>
-    <input id="confirm" name="confirm" type="password" required minlength="8"
-           [(ngModel)]="confirm" #confirmCtrl="ngModel" />
-    <small *ngIf="confirmCtrl.touched && confirm !== password" style="color:#b00020">
-      Passwords do not match.
-    </small>
+        <label for="confirm">Confirm Password</label>
+        <input id="confirm" name="confirm" type="password" required minlength="8"
+              [(ngModel)]="confirm" #confirmCtrl="ngModel" />
+        <small *ngIf="confirmCtrl.touched && confirm !== password" class="error-text">
+          Passwords do not match.
+        </small>
 
-    <button type="submit" [disabled]="signupForm.invalid">Create Account</button>
-  </form>
-  <p *ngIf="message" style="color:#b00020">{{ message }}</p>
-  <p>Already have an account? <a routerLink="/login">Login</a></p>
-</div>
+        <button type="submit" [disabled]="signupForm.invalid">Create Account</button>
+      </form>
+      <p *ngIf="message" class="error-text">{{ message }}</p>
+      <p class="muted">Already with us? <a routerLink="/login">Log in</a></p>
+    </div>
+
+    <aside class="auth-aside">
+      <h3>Why People Stay With Us</h3>
+      <div class="feature-card">
+        <strong>Programs That Make Sense</strong>
+        <p>Plans are tailored to your goals, whether that's strength, fat loss, or conditioning.</p>
+      </div>
+      <div class="feature-card">
+        <strong>Coaches Who Care</strong>
+        <p>Our certified coaches review your progress and help you stay on track.</p>
+      </div>
+      <div class="feature-card">
+        <strong>Supportive Community</strong>
+        <p>Train with like-minded people who keep each other motivated every week.</p>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,23 +1,37 @@
-<div class="auth-container">
-  <h2>Login</h2>
-  <form (ngSubmit)="submit()" #loginForm="ngForm" novalidate>
-    <label for="email">Email</label>
-    <input id="email" name="email" type="email" required
-           pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
-           [(ngModel)]="email" #emailCtrl="ngModel" />
-    <small *ngIf="emailCtrl.invalid && emailCtrl.touched" style="color:#b00020">
-      Enter a valid email address.
-    </small>
+<section class="auth-page">
+  <div class="auth-container">
+    <div class="auth-aside">
+      <h2>Welcome Back</h2>
+      <p>Log in to pick up right where you left off with your training.</p>
+      <ul>
+        <li>See your workout progress</li>
+        <li>Book member-only classes</li>
+        <li>Get support from your coaches</li>
+      </ul>
+    </div>
 
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" required minlength="8"
-           [(ngModel)]="password" #passCtrl="ngModel" />
-    <small *ngIf="passCtrl.invalid && passCtrl.touched" style="color:#b00020">
-      Password must be at least 8 characters.
-    </small>
+    <div class="auth-form-panel">
+      <h3>Login</h3>
+      <form (ngSubmit)="submit()" #loginForm="ngForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required
+              pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+              [(ngModel)]="email" #emailCtrl="ngModel" />
+        <small *ngIf="emailCtrl.invalid && emailCtrl.touched" class="error-text">
+          Enter a valid email address.
+        </small>
 
-    <button type="submit" [disabled]="loginForm.invalid">Login</button>
-  </form>
-  <p *ngIf="message" style="color:#b00020">{{ message }}</p>
-  <p>Don't have an account? <a routerLink="/signup">Sign up</a></p>
-</div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="8"
+              [(ngModel)]="password" #passCtrl="ngModel" />
+        <small *ngIf="passCtrl.invalid && passCtrl.touched" class="error-text">
+          Password must be at least 8 characters.
+        </small>
+
+        <button type="submit" [disabled]="loginForm.invalid">Login</button>
+      </form>
+      <p *ngIf="message" class="error-text">{{ message }}</p>
+      <p class="muted">New here? <a routerLink="/signup">Create an account</a></p>
+    </div>
+  </div>
+</section>
